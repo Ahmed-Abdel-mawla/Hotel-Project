@@ -57,5 +57,34 @@ namespace HotelManagement_DataAccess
                 connection.Dispose();
             }
         }
+
+        public static DataTable GetAllClients()
+        {
+             DataTable dt = new DataTable();
+             string query = "SELECT * FROM Client_tb";
+             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+             SqlCommand command = new SqlCommand(query, connection);
+            try
+            { 
+             connection.Open();
+             SqlDataReader reader = command.ExecuteReader();
+
+            if (reader.HasRows)
+            {
+                dt.Load(reader);
+            }
+                reader.Close();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not load the clients. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+             return dt;
+        }
+        
     }
 }

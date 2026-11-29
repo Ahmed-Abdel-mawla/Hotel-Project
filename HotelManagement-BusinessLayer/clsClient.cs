@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Data;
 using HotelManagement_DataAccess;
+using System.Data.SqlClient;
 
 namespace HotelManagement_BusinessLayer
 {
@@ -18,6 +20,10 @@ namespace HotelManagement_BusinessLayer
             ClientCountry = string.Empty;
         }
 
+        public static DataTable GetAllClients()
+        {
+            return clsClientsData.GetAllClients();
+        }
         public void Save()
         {
             if (ClientID != -1)
