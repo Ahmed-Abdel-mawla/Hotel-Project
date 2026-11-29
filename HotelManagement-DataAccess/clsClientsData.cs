@@ -47,8 +47,8 @@ namespace HotelManagement_DataAccess
             {
                 // Do not display the connection string or raw database error details.
                 throw new InvalidOperationException(
-                    "Could not confirm the save. SQL error number: " 
-                    + ex.Number + 
+                    "Could not confirm the save. SQL error number: "
+                    + ex.Number +
                     ". Check the database before trying again.");
             }
             finally
@@ -60,19 +60,19 @@ namespace HotelManagement_DataAccess
 
         public static DataTable GetAllClients()
         {
-             DataTable dt = new DataTable();
-             string query = "SELECT * FROM Client_tb";
-             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-             SqlCommand command = new SqlCommand(query, connection);
+            DataTable dt = new DataTable();
+            string query = "SELECT * FROM Client_tb";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
             try
-            { 
-             connection.Open();
-             SqlDataReader reader = command.ExecuteReader();
-
-            if (reader.HasRows)
             {
-                dt.Load(reader);
-            }
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.HasRows)
+                {
+                    dt.Load(reader);
+                }
                 reader.Close();
             }
             catch (SqlException ex)
@@ -83,8 +83,30 @@ namespace HotelManagement_DataAccess
             {
                 connection.Close();
             }
-             return dt;
+            return dt;
         }
-        
+
+        public static bool DeleteClient(int ClientID)
+        {
+            int rowsAffected = 0;
+            string query = "DELETE FROM Client_tb WHERE ClientID = @ClientID";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ClientID", ClientID);
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not delete the client. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return (rowsAffected > 0);
+        }
     }
 }

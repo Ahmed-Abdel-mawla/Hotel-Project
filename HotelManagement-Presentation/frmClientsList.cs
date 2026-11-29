@@ -27,5 +27,35 @@ namespace WindowsFormsApp1
         {
             dgvClients.DataSource = clsClient.GetAllClients();
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvClients.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a client first.");
+                return;
+            }
+            int clientID = (int)dgvClients.CurrentRow.Cells["ClientID"].Value;
+
+            if (MessageBox.Show("Are you sure you want to delete client " + clientID + "?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.No)
+                return;
+
+            try
+            {
+                if (clsClient.DeleteClient(clientID))
+                {
+                    MessageBox.Show("Client deleted successfully.");
+                    dgvClients.DataSource = clsClient.GetAllClients();
+                }
+                else
+                {
+                    MessageBox.Show("Client was not deleted.");
+                }
+            }
+            catch (ApplicationException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }

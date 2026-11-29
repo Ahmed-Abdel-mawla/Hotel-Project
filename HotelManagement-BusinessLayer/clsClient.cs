@@ -24,6 +24,10 @@ namespace HotelManagement_BusinessLayer
         {
             return clsClientsData.GetAllClients();
         }
+        public static bool DeleteClient(int ClientID)
+        {
+            return clsClientsData.DeleteClient(ClientID);
+        }
         public void Save()
         {
             if (ClientID != -1)
