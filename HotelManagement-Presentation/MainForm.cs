@@ -29,5 +29,11 @@ namespace WindowsFormsApp1
                 frm.ShowDialog();
             }
         }
+
+        private void btnClients_Click(object sender, EventArgs e)
+        {
+            frmClientsList frm = new frmClientsList();
+            frm.ShowDialog();
+        }
     }
 }
