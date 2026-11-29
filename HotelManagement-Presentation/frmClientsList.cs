@@ -57,5 +57,27 @@ namespace WindowsFormsApp1
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvClients.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a client first.");
+                return;
+            }
+
+            int clientID = (int)dgvClients.CurrentRow.Cells["ClientID"].Value;
+
+            frmAddNewClient frm = new frmAddNewClient(clientID);
+            if (frm.ShowDialog() == DialogResult.OK)
+                dgvClients.DataSource = clsClient.GetAllClients();
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            frmAddNewClient frm = new frmAddNewClient();
+            if (frm.ShowDialog() == DialogResult.OK)
+                dgvClients.DataSource = clsClient.GetAllClients();
+        }
     }
 }

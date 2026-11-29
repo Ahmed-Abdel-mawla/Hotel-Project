@@ -6,6 +6,7 @@ namespace HotelManagement_DataAccess
 {
     public class clsClientsData
     {
+        // To Add Client
         public static int AddNewClient(string ClientName, string ClientPhone,
                                        string ClientCountry)
         {
@@ -58,6 +59,7 @@ namespace HotelManagement_DataAccess
             }
         }
 
+        // Return All Client
         public static DataTable GetAllClients()
         {
             DataTable dt = new DataTable();
@@ -86,6 +88,7 @@ namespace HotelManagement_DataAccess
             return dt;
         }
 
+        // For Delete Client
         public static bool DeleteClient(int ClientID)
         {
             int rowsAffected = 0;
@@ -101,6 +104,69 @@ namespace HotelManagement_DataAccess
             catch (SqlException ex)
             {
                 throw new ApplicationException("Could not delete the client. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return (rowsAffected > 0);
+        }
+
+        // Get Client By ID
+        public static bool GetClientByID(int ClientID, ref string ClientName, ref string ClientPhone, ref string ClientCountry)
+        {
+            bool isFound = false;
+            string query = "SELECT * FROM Client_tb WHERE ClientID = @ClientID";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ClientID", ClientID);
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    isFound = true;
+                    ClientName = (string)reader["ClientName"];
+                    ClientPhone = (string)reader["ClientPhone"];
+                    ClientCountry = (string)reader["ClientCountry"];
+                }
+                reader.Close();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not load the client. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
+
+        // To Update Client
+        public static bool UpdateClient(int ClientID, string ClientName, string ClientPhone, string ClientCountry)
+        {
+            int rowsAffected = 0;
+            string query = @"UPDATE Client_tb
+                     SET ClientName = @ClientName,
+                         ClientPhone = @ClientPhone,
+                         ClientCountry = @ClientCountry
+                     WHERE ClientID = @ClientID";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ClientID", ClientID);
+            command.Parameters.AddWithValue("@ClientName", ClientName);
+            command.Parameters.AddWithValue("@ClientPhone", ClientPhone);
+            command.Parameters.AddWithValue("@ClientCountry", ClientCountry);
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not update the client. SQL error number: " + ex.Number, ex);
             }
             finally
             {
