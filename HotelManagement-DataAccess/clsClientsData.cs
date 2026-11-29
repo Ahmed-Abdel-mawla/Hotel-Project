@@ -11,7 +11,7 @@ namespace HotelManagement_DataAccess
         {
             if (string.IsNullOrWhiteSpace(ClientName) || ClientName.Length > 50)
                 throw new ArgumentException("Name is required, maximum 50 characters.", "ClientName");
-            if (string.IsNullOrWhiteSpace(ClientPhone) || ClientPhone.Length > 50)
+            if (string.IsNullOrWhiteSpace(ClientPhone) || ClientPhone.Length > 20)
                 throw new ArgumentException("Phone is required, maximum 50 characters.", "ClientPhone");
             if (string.IsNullOrWhiteSpace(ClientCountry) || ClientCountry.Length > 50)
                 throw new ArgumentException("Country is required, maximum 50 characters.", "ClientCountry");
