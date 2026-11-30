@@ -356,6 +356,7 @@
             this.pnlQuickRooms.Name = "pnlQuickRooms";
             this.pnlQuickRooms.Size = new System.Drawing.Size(247, 58);
             this.pnlQuickRooms.TabIndex = 2;
+            this.pnlQuickRooms.MouseClick += new System.Windows.Forms.MouseEventHandler(this.pnlQuickRooms_MouseClick);
             // 
             // lblQuickRoomsNote
             // 

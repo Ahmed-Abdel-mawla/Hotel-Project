@@ -44,6 +44,7 @@
   <ItemGroup>
     <Compile Include="clsClientsData.cs" />
     <Compile Include="clsDataAccess.cs" />
+    <Compile Include="clsRoomsData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

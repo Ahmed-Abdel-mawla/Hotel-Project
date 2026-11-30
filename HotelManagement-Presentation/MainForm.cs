@@ -35,5 +35,11 @@ namespace WindowsFormsApp1
             frmClientsList frm = new frmClientsList();
             frm.ShowDialog();
         }
+
+        private void pnlQuickRooms_MouseClick(object sender, MouseEventArgs e)
+        {
+            frmRoomsList frm = new frmRoomsList();
+            frm.ShowDialog();
+        }
     }
 }

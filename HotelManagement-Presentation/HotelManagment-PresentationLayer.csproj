@@ -52,11 +52,23 @@
     <Compile Include="frmAddNewClient.Designer.cs">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmAddNewRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddNewRoom.Designer.cs">
+      <DependentUpon>frmAddNewRoom.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmClientsList.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmClientsList.Designer.cs">
       <DependentUpon>frmClientsList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRoomList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRoomList.Designer.cs">
+      <DependentUpon>frmRoomList.cs</DependentUpon>
     </Compile>
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
@@ -75,8 +87,14 @@
     <EmbeddedResource Include="frmAddNewClient.resx">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmAddNewRoom.resx">
+      <DependentUpon>frmAddNewRoom.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmClientsList.resx">
       <DependentUpon>frmClientsList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRoomList.resx">
+      <DependentUpon>frmRoomList.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
