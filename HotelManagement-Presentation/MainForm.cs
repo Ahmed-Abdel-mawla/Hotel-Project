@@ -47,5 +47,38 @@ namespace WindowsFormsApp1
             frmRoomsList frm = new frmRoomsList();
             frm.ShowDialog();
         }
+
+        private void pnlQuickReservations_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+
+            frmAddNewReservation frm = new frmAddNewReservation();
+            frm.ShowDialog();
+
+        }
+
+        private void lblQuickReservationsNote_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+
+            frmAddNewReservation frm = new frmAddNewReservation();
+            frm.ShowDialog();
+        }
+
+        private void lblQuickReservations_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblQuickReservations_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+
+            frmAddNewReservation frm = new frmAddNewReservation();
+            frm.ShowDialog();
+        }
+
+        private void pnlQuickReservations_Click(object sender, EventArgs e)
+        {
+            frmAddNewReservation frm = new frmAddNewReservation();
+            frm.ShowDialog();
+        }
     }
 }

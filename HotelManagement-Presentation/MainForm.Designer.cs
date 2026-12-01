@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnClients = new System.Windows.Forms.Button();
             this.btnStaff = new System.Windows.Forms.Button();
@@ -234,28 +234,28 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvRecentReservations.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRecentReservations.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(247)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(82)))), ((int)(((byte)(84)))));
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(247)))), ((int)(((byte)(246)))));
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvRecentReservations.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(247)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(82)))), ((int)(((byte)(84)))));
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(247)))), ((int)(((byte)(246)))));
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvRecentReservations.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
             this.dgvRecentReservations.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecentReservations.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colReservation,
             this.colClient,
             this.colRoom,
             this.colDates});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 8F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvRecentReservations.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Tahoma", 8F);
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvRecentReservations.DefaultCellStyle = dataGridViewCellStyle10;
             this.dgvRecentReservations.EnableHeadersVisualStyles = false;
             this.dgvRecentReservations.Location = new System.Drawing.Point(32, 494);
             this.dgvRecentReservations.Name = "dgvRecentReservations";
@@ -394,6 +394,8 @@
             this.pnlQuickReservations.Name = "pnlQuickReservations";
             this.pnlQuickReservations.Size = new System.Drawing.Size(247, 58);
             this.pnlQuickReservations.TabIndex = 1;
+            this.pnlQuickReservations.Click += new System.EventHandler(this.pnlQuickReservations_Click);
+            this.pnlQuickReservations.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.pnlQuickReservations_MouseDoubleClick);
             // 
             // lblQuickReservationsNote
             // 
@@ -405,6 +407,7 @@
             this.lblQuickReservationsNote.Size = new System.Drawing.Size(121, 17);
             this.lblQuickReservationsNote.TabIndex = 2;
             this.lblQuickReservationsNote.Text = "Booking workspace";
+            this.lblQuickReservationsNote.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lblQuickReservationsNote_MouseDoubleClick);
             // 
             // lblQuickReservations
             // 
@@ -417,6 +420,8 @@
             this.lblQuickReservations.Size = new System.Drawing.Size(87, 17);
             this.lblQuickReservations.TabIndex = 1;
             this.lblQuickReservations.Text = "Reservations";
+            this.lblQuickReservations.Click += new System.EventHandler(this.lblQuickReservations_Click);
+            this.lblQuickReservations.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lblQuickReservations_MouseDoubleClick);
             // 
             // pnlQuickAddClient
             // 
