@@ -88,7 +88,69 @@ namespace HotelManagement_DataAccess
             }
             return (rowsAffected > 0);
         }
+        public static bool GetRoomByID(int RoomID, ref int RoomNumber, ref string RoomType, ref decimal PricePerNight, ref bool IsAvailable)
+        {
+            bool isFound = false;
+            string query = "SELECT * FROM Rooms_tb WHERE RoomID = @RoomID";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@RoomID", RoomID);
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.Read())
+                {
+                    isFound = true;
+                    RoomNumber = (int)reader["RoomNumber"];
+                    RoomType = (string)reader["RoomType"];
+                    PricePerNight = (decimal)reader["PricePerNight"];
+                    IsAvailable = (bool)reader["IsAvailable"];
+                }
+                reader.Close();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not load the room. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return isFound;
+        }
 
+        public static bool UpdateRoom(int RoomID, int RoomNumber, string RoomType, decimal PricePerNight, bool IsAvailable)
+        {
+            int rowsAffected = 0;
+            string query = @"UPDATE Rooms_tb
+                     SET RoomNumber = @RoomNumber,
+                         RoomType = @RoomType,
+                         PricePerNight = @PricePerNight,
+                         IsAvailable = @IsAvailable
+                     WHERE RoomID = @RoomID";
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@RoomID", RoomID);
+            command.Parameters.AddWithValue("@RoomNumber", RoomNumber);
+            command.Parameters.AddWithValue("@RoomType", RoomType);
+            command.Parameters.AddWithValue("@PricePerNight", PricePerNight);
+            command.Parameters.AddWithValue("@IsAvailable", IsAvailable);
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                throw new ApplicationException("Could not update the room. SQL error number: " + ex.Number, ex);
+            }
+            finally
+            {
+                connection.Close();
+            }
+            return (rowsAffected > 0);
+        }
 
     }
 }

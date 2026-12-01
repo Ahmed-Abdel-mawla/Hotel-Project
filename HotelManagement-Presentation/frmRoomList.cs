@@ -65,5 +65,20 @@ namespace WindowsFormsApp1
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvRooms.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a room first.");
+                return;
+            }
+
+            int roomID = (int)dgvRooms.CurrentRow.Cells["RoomID"].Value;
+
+            frmAddNewRoom frm = new frmAddNewRoom(roomID);
+            if (frm.ShowDialog() == DialogResult.OK)
+                dgvRooms.DataSource = clsRoom.GetAllRooms();
+        }
     }
 }
