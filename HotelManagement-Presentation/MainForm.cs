@@ -41,5 +41,11 @@ namespace WindowsFormsApp1
             frmRoomsList frm = new frmRoomsList();
             frm.ShowDialog();
         }
+
+        private void btnRooms_Click(object sender, EventArgs e)
+        {
+            frmRoomsList frm = new frmRoomsList();
+            frm.ShowDialog();
+        }
     }
 }
