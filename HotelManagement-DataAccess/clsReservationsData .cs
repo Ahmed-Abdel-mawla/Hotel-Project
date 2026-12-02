@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Windows;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -34,6 +36,7 @@ namespace HotelManagement_DataAccess
             }
             catch (Exception ex)
             {
+
                 isAvailable = false;
             }
             finally
@@ -78,6 +81,74 @@ namespace HotelManagement_DataAccess
             }
 
             return reservationID;
+        }
+        public static DataTable GetAllReservations()
+        {
+            DataTable dt = new DataTable();
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = @"SELECT r.ReservationID,
+                            c.ClientName,
+                            rm.RoomNumber,
+                            rm.RoomType,
+                            r.CheckInDateTime,
+                            r.CheckOutDateTime
+                     FROM Reservation_tb r
+                     INNER JOIN Client_tb c ON r.ClientID = c.ClientID
+                     INNER JOIN Rooms_tb rm ON r.RoomID = rm.RoomID
+                     ORDER BY r.CheckInDateTime DESC";
+
+            SqlCommand command = new SqlCommand(query, connection);
+
+            try
+            {
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+               
+                    dt.Load(reader);
+                
+
+                reader.Close();
+            }
+            catch (Exception )
+            {
+                
+                // nothing: returns an empty table
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return dt;
+        }
+        public static bool DeleteReservation(int reservationID)
+        {
+            int rowsAffected = 0;
+            SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
+
+            string query = "DELETE FROM Reservation_tb WHERE ReservationID = @ReservationID";
+
+            SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ReservationID", reservationID);
+
+            try
+            {
+                connection.Open();
+                rowsAffected = command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+              
+                rowsAffected = 0;
+            }
+            finally
+            {
+                connection.Close();
+            }
+
+            return (rowsAffected > 0);
         }
     }
 }

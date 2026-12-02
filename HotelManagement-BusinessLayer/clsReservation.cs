@@ -1,6 +1,7 @@
 ﻿using HotelManagement_DataAccess;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,7 +26,15 @@ namespace HotelManagement_BusinessLayer
             CheckOutDateTime = DateTime.Now.AddDays(1);
             ErrorMessage = "";
         }
+        public static DataTable GetAllReservations()
+        {
+            return clsReservationsData.GetAllReservations();
+        }
 
+        public static bool DeleteReservation(int reservationID)
+        {
+            return clsReservationsData.DeleteReservation(reservationID);
+        }
         private bool _Validate()
         {
             if (ClientID <= 0)

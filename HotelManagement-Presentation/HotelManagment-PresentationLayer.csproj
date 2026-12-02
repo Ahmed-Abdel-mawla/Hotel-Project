@@ -64,6 +64,12 @@
     <Compile Include="frmClientsList.Designer.cs">
       <DependentUpon>frmClientsList.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmListReservation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmListReservation.Designer.cs">
+      <DependentUpon>frmListReservation.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmReservation.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -98,6 +104,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmClientsList.resx">
       <DependentUpon>frmClientsList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmListReservation.resx">
+      <DependentUpon>frmListReservation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmReservation.resx">
       <DependentUpon>frmReservation.cs</DependentUpon>

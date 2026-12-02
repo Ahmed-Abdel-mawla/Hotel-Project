@@ -51,7 +51,7 @@ namespace WindowsFormsApp1
         private void pnlQuickReservations_MouseDoubleClick(object sender, MouseEventArgs e)
         {
 
-            frmAddNewReservation frm = new frmAddNewReservation();
+            frmListReservation frm = new frmListReservation();
             frm.ShowDialog();
 
         }
@@ -59,8 +59,10 @@ namespace WindowsFormsApp1
         private void lblQuickReservationsNote_MouseDoubleClick(object sender, MouseEventArgs e)
         {
 
-            frmAddNewReservation frm = new frmAddNewReservation();
+
+            frmListReservation frm = new frmListReservation();
             frm.ShowDialog();
+
         }
 
         private void lblQuickReservations_Click(object sender, EventArgs e)
@@ -71,14 +73,31 @@ namespace WindowsFormsApp1
         private void lblQuickReservations_MouseDoubleClick(object sender, MouseEventArgs e)
         {
 
-            frmAddNewReservation frm = new frmAddNewReservation();
+
+            frmListReservation frm = new frmListReservation();
             frm.ShowDialog();
+
         }
 
         private void pnlQuickReservations_Click(object sender, EventArgs e)
         {
-            frmAddNewReservation frm = new frmAddNewReservation();
+
+            frmListReservation frm = new frmListReservation();
             frm.ShowDialog();
+
+        }
+
+        private void pnlQuickReservations_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnReservations_Click(object sender, EventArgs e)
+        {
+
+            frmListReservation frm = new frmListReservation();
+            frm.ShowDialog();
+
         }
     }
 }
