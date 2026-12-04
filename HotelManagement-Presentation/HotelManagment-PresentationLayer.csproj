@@ -46,10 +46,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="frmAddNewClient.cs">
+    <Compile Include="AddNewClient\frmAddNewClient.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAddNewClient.Designer.cs">
+    <Compile Include="AddNewClient\frmAddNewClient.Designer.cs">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </Compile>
     <Compile Include="frmAddNewRoom.cs">
@@ -63,6 +63,12 @@
     </Compile>
     <Compile Include="frmClientsList.Designer.cs">
       <DependentUpon>frmClientsList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmInvoice.Designer.cs">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
     <Compile Include="frmListReservation.cs">
       <SubType>Form</SubType>
@@ -96,7 +102,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="frmAddNewClient.resx">
+    <EmbeddedResource Include="AddNewClient\frmAddNewClient.resx">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAddNewRoom.resx">
@@ -104,6 +110,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmClientsList.resx">
       <DependentUpon>frmClientsList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmInvoice.resx">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmListReservation.resx">
       <DependentUpon>frmListReservation.cs</DependentUpon>

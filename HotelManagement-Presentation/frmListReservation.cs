@@ -73,5 +73,20 @@ namespace WindowsFormsApp1
 
             }
         }
+
+        private void btnInvoice_Click(object sender, EventArgs e)
+        {
+            if (dgvReservations.CurrentRow == null)
+            {
+                MessageBox.Show("Select a reservation first.", "Invoice",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int reservationID = Convert.ToInt32(dgvReservations.CurrentRow.Cells["ReservationID"].Value);
+
+            frmInvoice frm = new frmInvoice(reservationID);
+            frm.ShowDialog();
+        }
     }
 }
