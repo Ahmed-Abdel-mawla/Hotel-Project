@@ -43,8 +43,10 @@
   <ItemGroup>
     <Compile Include="clsClient.cs" />
     <Compile Include="clsInvoice.cs" />
+    <Compile Include="clsPasswordHasher.cs" />
     <Compile Include="clsReservation.cs" />
     <Compile Include="clsRoom.cs" />
+    <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

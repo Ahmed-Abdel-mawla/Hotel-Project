@@ -46,53 +46,54 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AddNewClient\frmAddNewClient.cs">
+    <Compile Include="Client\frmAddNewClient.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddNewClient\frmAddNewClient.Designer.cs">
+    <Compile Include="Client\frmAddNewClient.Designer.cs">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAddNewRoom.cs">
+    <Compile Include="clsAppSettings.cs" />
+    <Compile Include="Login\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAddNewRoom.Designer.cs">
+    <Compile Include="Login\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Room\frmAddNewRoom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Room\frmAddNewRoom.Designer.cs">
       <DependentUpon>frmAddNewRoom.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmClientsList.cs">
+    <Compile Include="Client\frmClientsList.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmClientsList.Designer.cs">
+    <Compile Include="Client\frmClientsList.Designer.cs">
       <DependentUpon>frmClientsList.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmInvoice.cs">
+    <Compile Include="Invoice\frmInvoice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmInvoice.Designer.cs">
+    <Compile Include="Invoice\frmInvoice.Designer.cs">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmListReservation.cs">
+    <Compile Include="Reservation\frmListReservation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmListReservation.Designer.cs">
+    <Compile Include="Reservation\frmListReservation.Designer.cs">
       <DependentUpon>frmListReservation.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmReservation.cs">
+    <Compile Include="Reservation\frmReservation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmReservation.Designer.cs">
+    <Compile Include="Reservation\frmReservation.Designer.cs">
       <DependentUpon>frmReservation.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmRoomList.cs">
+    <Compile Include="Room\frmRoomList.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRoomList.Designer.cs">
+    <Compile Include="Room\frmRoomList.Designer.cs">
       <DependentUpon>frmRoomList.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Login.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Login.Designer.cs">
-      <DependentUpon>Login.cs</DependentUpon>
     </Compile>
     <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
@@ -102,29 +103,35 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="AddNewClient\frmAddNewClient.resx">
+    <Compile Include="User\User.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\User.Designer.cs">
+      <DependentUpon>User.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Client\frmAddNewClient.resx">
       <DependentUpon>frmAddNewClient.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAddNewRoom.resx">
+    <EmbeddedResource Include="Login\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Room\frmAddNewRoom.resx">
       <DependentUpon>frmAddNewRoom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmClientsList.resx">
+    <EmbeddedResource Include="Client\frmClientsList.resx">
       <DependentUpon>frmClientsList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmInvoice.resx">
+    <EmbeddedResource Include="Invoice\frmInvoice.resx">
       <DependentUpon>frmInvoice.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmListReservation.resx">
+    <EmbeddedResource Include="Reservation\frmListReservation.resx">
       <DependentUpon>frmListReservation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmReservation.resx">
+    <EmbeddedResource Include="Reservation\frmReservation.resx">
       <DependentUpon>frmReservation.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRoomList.resx">
+    <EmbeddedResource Include="Room\frmRoomList.resx">
       <DependentUpon>frmRoomList.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Login.resx">
-      <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -138,6 +145,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="User\User.resx">
+      <DependentUpon>User.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

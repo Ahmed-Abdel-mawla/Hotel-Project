@@ -47,6 +47,7 @@
     <Compile Include="clsInvoicesData.cs" />
     <Compile Include="clsReservationsData .cs" />
     <Compile Include="clsRoomsData.cs" />
+    <Compile Include="clsUser.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
